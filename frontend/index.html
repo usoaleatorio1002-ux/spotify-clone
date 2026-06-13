@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spotify Clone - Streaming de Áudio & Rede Social</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Navigation -->
+      <nav class="navbar">
+        <div class="navbar-brand">
+          <h1>🎵 SoundWave</h1>
+        </div>
+        <div class="navbar-menu">
+          <a href="#home" class="nav-link">Home</a>
+          <a href="#explore" class="nav-link">Explorar</a>
+          <a href="#feed" class="nav-link">Feed</a>
+          <a href="#profile" class="nav-link" id="profileLink">Perfil</a>
+          <button id="logoutBtn" class="btn-logout">Logout</button>
+        </div>
+      </nav>
+
+      <!-- Main Content -->
+      <main class="container">
+        <!-- Auth Section -->
+        <div id="authSection" class="auth-section">
+          <div class="auth-card">
+            <h2>Bem-vindo ao SoundWave</h2>
+            <p>Sua plataforma de streaming de áudio e rede social</p>
+
+            <div class="auth-tabs">
+              <button class="tab-btn active" data-tab="login">Login</button>
+              <button class="tab-btn" data-tab="register">Cadastro</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form active">
+              <input type="email" id="loginEmail" placeholder="Email" required />
+              <input type="password" id="loginPassword" placeholder="Senha" required />
+              <button type="submit" class="btn-primary">Entrar</button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" class="auth-form">
+              <input type="text" id="registerUsername" placeholder="Nome de usuário" required />
+              <input type="email" id="registerEmail" placeholder="Email" required />
+              <input type="password" id="registerPassword" placeholder="Senha" required />
+              <button type="submit" class="btn-primary">Cadastrar</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- App Section (Hidden by default) -->
+        <div id="appSection" class="app-section" style="display: none">
+          <!-- Player -->
+          <section class="player-section">
+            <div class="player">
+              <div class="player-info">
+                <img src="https://via.placeholder.com/60" alt="Album" class="album-cover" />
+                <div class="track-info">
+                  <p class="track-title">Nenhuma música em reprodução</p>
+                  <p class="track-artist">Selecione uma música</p>
+                </div>
+              </div>
+              <div class="player-controls">
+                <button class="control-btn">⏮</button>
+                <button class="control-btn play-btn">▶</button>
+                <button class="control-btn">⏭</button>
+              </div>
+              <div class="player-progress">
+                <span class="progress-time">0:00</span>
+                <div class="progress-bar">
+                  <div class="progress-fill"></div>
+                </div>
+                <span class="progress-time">0:00</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Tabs -->
+          <div class="tabs">
+            <button class="tab-btn active" data-section="explore">Explorar</button>
+            <button class="tab-btn" data-section="feed">Feed Social</button>
+            <button class="tab-btn" data-section="liked">Meus Favoritos</button>
+          </div>
+
+          <!-- Explore Section -->
+          <section id="exploreSection" class="section active">
+            <h2>Explorar Músicas & Podcasts</h2>
+            <div class="filter-buttons">
+              <button class="filter-btn active" data-type="all">Todos</button>
+              <button class="filter-btn" data-type="MUSIC">Músicas</button>
+              <button class="filter-btn" data-type="PODCAST">Podcasts</button>
+            </div>
+            <div id="audioList" class="audio-grid">
+              <!-- Audio items will be injected here -->
+            </div>
+          </section>
+
+          <!-- Feed Section -->
+          <section id="feedSection" class="section">
+            <h2>Feed Social</h2>
+            <div class="post-composer">
+              <textarea id="postContent" placeholder="Compartilhe algo com a comunidade..."></textarea>
+              <button id="postBtn" class="btn-primary">Postar</button>
+            </div>
+            <div id="feedList" class="feed">
+              <!-- Posts will be injected here -->
+            </div>
+          </section>
+
+          <!-- Liked Audios Section -->
+          <section id="likedSection" class="section">
+            <h2>Meus Favoritos</h2>
+            <div id="likedList" class="audio-grid">
+              <!-- Liked audios will be injected here -->
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
